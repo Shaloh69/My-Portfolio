@@ -1,0 +1,30 @@
+# dependencies & build
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel & env (never commit secrets)
+.vercel/
+.env*
+
+# screenshots of other sites and local review output
+docs/reference/
+docs/screens/
+.playwright-mcp/
+
+# test output
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+
+# claude local state
+.claude/settings.local.json
+.claude/.state/
+
+# os / editor
+.DS_Store
+Thumbs.db
