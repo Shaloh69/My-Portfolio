@@ -3,12 +3,12 @@
 > Read this and CLAUDE.md at the start of every session. A section is **Done** only when every Definition of Done row has evidence (CLAUDE.md, rule 1.10).
 
 ## Current phase
-**Phase 0 — Setup: In progress.** Files created; waiting on Playwright MCP verification (see Blockers).
+**Phase 0 — Setup: In progress.** All Section 2 files exist. Playwright MCP registered 2026-09-29 (`claude mcp list` → `playwright ✓ Connected`); only the example.com screenshot check is left, and it needs a fresh session.
 
 ## Phase status
 | Phase | Status | Branch | Notes |
 |---|---|---|---|
-| 0 Setup | In progress | `phase-0-setup` | Playwright MCP check (example.com screenshot) still open |
+| 0 Setup | In progress | `phase-0-setup` | MCP registered + connected; example.com screenshot still open (needs restart) |
 | 1 Template research | Not started | | STOP for Shem's choice |
 | 2 Plan | Not started | | STOP for approval |
 | 3 Scaffold | Not started | | |
@@ -23,7 +23,7 @@
 - Tests: — · Lighthouse: —
 
 ## Blockers
-- **Playwright MCP not configured.** Run `claude mcp add playwright -- npx @playwright/mcp@latest --headless`, restart Claude Code, check `/mcp`. Then Phase 0 needs the example.com screenshot check.
+- **Playwright MCP tools not loaded in the current session.** Server added 2026-09-29 (local scope, `C:\Users\Shaloh\.claude.json`); health check passes; Chrome and `ms-playwright/chromium-1234` are installed. Restart Claude Code, confirm with `/mcp`, then screenshot https://example.com to `docs/screens/phase0-example.png` to close Phase 0.
 - **Vercel CLI not installed / not logged in.** `npm i -g vercel` then `vercel login`. (Needed by Phase 3.)
 - **GitHub CLI not logged in.** `gh auth login`. No remote repo yet: create an empty GitHub repo and `git remote add origin <url>`.
 - **`assets-input/` missing:** `profile.jpg`, `resume-ai-developer.pdf`, `resume-full-stack.pdf`. (Needed by Phase 3.)
