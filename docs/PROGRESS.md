@@ -23,11 +23,13 @@
 - Tests: — · Lighthouse: —
 
 ## Blockers
-- **Playwright MCP tools not loaded in the current session.** Server added 2026-09-29 (local scope, `C:\Users\Shaloh\.claude.json`); health check passes; Chrome and `ms-playwright/chromium-1234` are installed. Restart Claude Code, confirm with `/mcp`, then screenshot https://example.com to `docs/screens/phase0-example.png` to close Phase 0.
-- **Vercel CLI not installed / not logged in.** `npm i -g vercel` then `vercel login`. (Needed by Phase 3.)
-- **GitHub CLI not logged in.** `gh auth login`. No remote repo yet: create an empty GitHub repo and `git remote add origin <url>`.
+- **Playwright MCP tools not loaded in the current session.** Server added 2026-09-29 (local scope, `C:\Users\Shaloh\.claude.json`); health check passes; Chrome and `ms-playwright/chromium-1234` are installed. Restart Claude Code, confirm with `/mcp`, then screenshot https://example.com to `docs/screens/phase0-example.png` to close Phase 0. Two reloads did not help; likely the VS Code extension keys the project path differently (e.g. `d:/…`). Fix: `claude mcp add --scope user playwright -- npx @playwright/mcp@latest --headless`, then restart VS Code.
+- **GitHub repo empty.** Remote added 2026-09-29: `origin` → https://github.com/Shaloh69/My-Portfolio.git (public, empty). Needs a one-time push of `main` (Shem's OK) before PRs work.
 - **`assets-input/` missing:** `profile.jpg`, `resume-ai-developer.pdf`, `resume-full-stack.pdf`. (Needed by Phase 3.)
 - **Vercel project + `VERCEL_AUTOMATION_BYPASS_SECRET`** not set up (Part A steps 5–6). (Needed by Phase 3.)
+
+Resolved 2026-09-29: **Vercel CLI auth.** `vercel login` fails on this PC (non-ASCII computer name → ByteString header error), so auth uses a user-level `VERCEL_TOKEN` env var instead; `vercel whoami` → `dumporshemjoshua-6932`.
+Resolved 2026-09-29: **GitHub CLI auth.** `gh auth status` → logged in as `Shaloh69`, HTTPS, scopes `repo`, `workflow`.
 
 ## Placeholders for Shem
 - `[ADD LINKEDIN URL]` — docs/CONTENT.md › Identity
